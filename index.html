@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de asistencias | Preceptores CIM</title>
+<style>
+:root{color-scheme:light;--green:#23643d;--ink:#17291e;--line:#dce5df;--muted:#52665a;--bg:#f2f6f3}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}header{background:var(--green);color:white;padding:28px 20px;text-align:center}header p{margin:0;font-size:.92rem}h1{font-size:clamp(1.5rem,4vw,2rem);margin:4px 0}main{max-width:900px;margin:24px auto;padding:0 16px}section{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-bottom:16px}h2{font-size:1.3rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 10px}.hint{font-size:.9rem;color:var(--muted);margin:0 0 14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}fieldset{margin:0;min-width:0;padding:14px;border:1px solid var(--line);border-radius:8px}legend{font-weight:700;padding:0 6px}label{display:block;font-weight:600;font-size:.94rem;margin:10px 0 4px}input{font:inherit;width:100%;border:1px solid #85968a;border-radius:7px;padding:10px 12px;min-height:46px;background:white;color:var(--ink)}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e4a51c;outline-offset:3px}.days{max-width:250px;margin-bottom:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{font:inherit;font-weight:700;border:1px solid var(--green);border-radius:8px;padding:10px 20px;cursor:pointer;background:var(--green);color:white;min-height:46px}button.secondary{background:white;color:var(--green)}#error:not(:empty){margin-top:12px;color:#9d2323;font-weight:600}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93rem}caption{text-align:left;color:var(--muted);margin-bottom:10px}th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right}thead th{background:#e7f1e9;color:#194a2c}th:first-child{text-align:left}tbody th{font-weight:600}td:last-child{font-weight:700}footer{text-align:center;color:var(--muted);font-size:.88rem;padding:4px 20px 24px}footer a{color:var(--green)}[hidden]{display:none!important}@media(max-width:550px){.fields{grid-template-columns:1fr}th,td{padding:9px 5px;font-size:.82rem}.actions button{flex:1}header{padding:22px 12px}}@media print{body{background:white}header{color:black;background:white}main{margin:0;max-width:none;padding:0}section{border:0;padding:8px}.actions,footer a,#error{display:none}.table-wrap{overflow:visible}table{width:100%}}
+td{white-space:nowrap}.photo{margin-top:16px}details summary{cursor:pointer;font-weight:700;color:var(--green)}details[open] summary{margin-bottom:12px}#photo-preview{display:block;max-width:100%;max-height:320px;margin:12px 0;border-radius:8px}#photo-status{margin:12px 0;white-space:pre-wrap}#photo-review textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}#photo-review .fields label{margin-top:0}@media print{.photo{display:none!important}}
+
+.enrollment{border:1px solid var(--line);border-radius:10px;margin-top:18px;padding:14px}.enrollment summary{color:var(--green)}.enrollment input{min-width:64px;max-width:112px;text-align:right}.enrollment td{font-weight:400}.enrollment .subhead th{background:#eef4ef}.enrollment .table-wrap{margin-top:12px}.paper-table{min-width:560px}.paper-table td,.paper-table th{border:1px solid var(--line)}.paper-table td.na{background:#e4e9e5}.enrollment-output{margin-top:22px}.enrollment-output table{min-width:300px}.enrollment-output th,.enrollment-output td{border:1px solid var(--line)}.enrollment-output .subhead th{background:#eef4ef}.enrollment-output .final th,.enrollment-output .final td{font-weight:700;background:#e7f1e9}@media print{.enrollment,.photo,#form{display:none!important}.paper-table{min-width:0}}
+.decimal-wrap{display:flex;gap:6px;align-items:center}.decimal-wrap input{min-width:0;flex:1}.decimal-wrap button{flex:none;padding:8px 15px;min-width:46px;font-size:1.15rem}
+</style>
+</head>
+<body>
+<header><p>Escuela Secundaria y Superior N.º 8</p><h1>Celestino Irineo Marcó</h1><p>Gualeguay · Entre Ríos</p></header>
+<main>
+<section><h2>Calculadora de asistencia mensual</h2><p class="hint">Ingresá los días hábiles del mes, la matrícula final y las inasistencias del mes de estudiantes activos. Excluí por completo las filas marcadas NO. Las inasistencias se ingresan en múltiplos de 0,25 (por ejemplo: 2,75).</p>
+<form id="form" novalidate>
+<div class="days"><label for="cdh">Días hábiles del mes</label><input id="cdh" type="number" inputmode="numeric" min="1" step="1" required></div>
+<div class="fields">
+<fieldset><legend>Estudiantes masculinos</legend><label for="cem">Cantidad final de estudiantes</label><input id="cem" type="number" inputmode="numeric" min="0" step="1" required><label for="ciem">Inasistencias del mes</label><input id="ciem" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej.: 23,5" required></fieldset>
+<fieldset><legend>Estudiantes femeninos</legend><label for="cef">Cantidad final de estudiantes</label><input id="cef" type="number" inputmode="numeric" min="0" step="1" required><label for="cief">Inasistencias del mes</label><input id="cief" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej.: 23,5" required></fieldset>
+</div>
+<details class="enrollment" id="enrollment"><summary>Inscripción — opcional</summary>
+<p class="hint">Completá los movimientos del mes si corresponde. Los campos vacíos de entradas y salidas equivalen a cero. La matrícula final es la ingresada arriba: las bajas ya descontadas no se restan nuevamente. Si dejás los inscriptos iniciales vacíos, se calculan automáticamente.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Concepto</th><th scope="col">V.</th><th scope="col">M.</th><th scope="col">T.</th></tr></thead><tbody id="enrollment-fields"></tbody></table></div></details>
+<div class="actions"><button type="submit">Calcular</button><button type="reset" class="secondary">Limpiar</button></div><p id="error" role="alert" aria-atomic="true"></p>
+</form></section>
+<section class="photo"><details id="photo-details"><summary>Opción 2 · Leer datos de una foto (experimental)</summary>
+<p class="hint">Fotografiá el encabezado «Total días hábiles» del mes (no el acumulado) y los totales finales de la planilla. Excluí las filas NO tanto de matrícula como de inasistencias. El lector experimental todavía no suma filas ni detecta automáticamente NO; verificá y completá los valores antes de confirmar. No incluyas nombres, DNI ni otros datos personales. La lectura no reemplaza tu revisión y puede fallar con manuscritos o tablas.</p>
+<label for="photo-file">Elegir foto o archivo de imagen</label><input id="photo-file" type="file" accept="image/*">
+<label for="photo-camera">Tomar una foto (si el dispositivo tiene cámara)</label><input id="photo-camera" type="file" accept="image/*" capture="environment">
+<img id="photo-preview" alt="Vista previa de la imagen elegida" hidden>
+<div class="actions"><button type="button" id="photo-read" disabled>Leer foto</button><button type="button" id="photo-clear" class="secondary">Quitar foto</button></div>
+<p id="photo-status" role="status" aria-live="polite"></p>
+<div id="photo-review" hidden><h3>Revisá los datos detectados</h3><p class="hint">Los campos vacíos no se pudieron reconocer. Corregí los valores comparándolos con la planilla. No se calculará hasta que confirmes los cinco campos.</p><div class="fields" id="photo-fields"></div><details><summary>Texto leído de la imagen</summary><textarea id="photo-text" readonly aria-label="Texto reconocido"></textarea></details><div class="actions"><button type="button" id="photo-apply">Confirmar datos y calcular</button></div></div>
+<p class="hint">La lectura se realiza con OCR en el navegador; se requiere Internet para descargar el motor y los modelos de reconocimiento. La aplicación no envía la foto a un servicio de cálculo ni a ChatGPT.</p>
+</details></section>
+<section id="results" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">Resultados</h2><div class="table-wrap"><table class="paper-table"><caption>ASISTENCIA · cuadro mensual del registro</caption><thead><tr><th scope="col">Concepto</th><th scope="col">V.</th><th scope="col">%</th><th scope="col">M.</th><th scope="col">%</th><th scope="col">T.</th><th scope="col">%</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint" style="margin-top:14px">La asistencia media diaria se obtiene dividiendo las asistencias acumuladas por los días hábiles y redondeando hacia arriba al entero siguiente, solo si hay decimales. El total se calcula antes del redondeo. El símbolo — indica que no existe matrícula para calcular un porcentaje. El cálculo supone matrícula constante durante el período.</p><div class="enrollment-output" id="enrollment-output" hidden><h3>INSCRIPCIÓN</h3><div class="table-wrap"><table><caption>1 + 2 − 3 = 4</caption><thead><tr><th scope="col">Concepto</th><th scope="col">V.</th><th scope="col">M.</th><th scope="col">T.</th></tr></thead><tbody id="enrollment-rows"></tbody></table></div></div><div class="actions"><button type="button" class="secondary" id="print">Imprimir / guardar PDF</button></div></section>
+</main><footer>Desarrollado por Tasistro Cristhian © 2023 · <a href="https://wa.me/5493444623927" target="_blank" rel="noopener noreferrer">WhatsApp</a></footer>
+<script id="calculation">
+'use strict';
+function leerDecimal(valor) {
+ const t=valor.trim();
+ return /^\d+(?:[.,]\d+)?$/.test(t)?Number(t.replace(',','.')):NaN;
+}
+function agregarComa(input) {
+ const wrap=document.createElement('div');wrap.className='decimal-wrap';
+ input.before(wrap);wrap.append(input);
+ const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent=',';btn.setAttribute('aria-label','Insertar coma decimal');
+ btn.addEventListener('click',()=>{const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;const next=input.value.slice(0,start)+','+input.value.slice(end);if(!/[.,]/.test(input.value.slice(0,start)+input.value.slice(end))){input.value=next;input.focus();input.setSelectionRange(start+1,start+1);input.dispatchEvent(new Event('input',{bubbles:true}));}else input.focus();});wrap.append(btn);
+}
+function calcularAsistencia(dias, masculinos, faltasM, femeninos, faltasF) {
+  if (!Number.isSafeInteger(dias) || dias <= 0) throw new Error('Los días hábiles deben ser un número entero mayor que cero.');
+  if (![masculinos, femeninos].every(n => Number.isSafeInteger(n) && n >= 0)) throw new Error('La cantidad de estudiantes debe ser un número entero no negativo.');
+  if (![faltasM, faltasF].every(n => Number.isFinite(n) && n >= 0)) throw new Error('Las inasistencias deben ser números no negativos.');
+  if (![faltasM, faltasF].every(n => Number.isSafeInteger(n * 4))) throw new Error('Las inasistencias deben ingresarse en múltiplos de 0,25.');
+  const posiblesM = dias * masculinos, posiblesF = dias * femeninos;
+  if (!Number.isSafeInteger(4 * (posiblesM + posiblesF))) throw new Error('Las cantidades ingresadas son demasiado grandes.');
+  if (faltasM > posiblesM) throw new Error('Las inasistencias masculinas superan las asistencias posibles.');
+  if (faltasF > posiblesF) throw new Error('Las inasistencias femeninas superan las asistencias posibles.');
+  function grupo(posibles, faltas) {
+    const presentes = posibles - faltas;
+    return { posibles, faltas, presentes, porcentajeAsistencia: posibles ? presentes / posibles * 100 : null, porcentajeInasistencia: posibles ? faltas / posibles * 100 : null, media: Math.ceil(presentes / dias) };
+  }
+  return { masculinos: grupo(posiblesM, faltasM), femeninos: grupo(posiblesF, faltasF), total: grupo(posiblesM + posiblesF, faltasM + faltasF) };
+}
+function calcularInscripcion(final, inicial, entradas, salidas){
+ const valido=n=>Number.isSafeInteger(n)&&n>=0;
+ if(final.length!==2||inicial.length!==2||entradas.length!==4||salidas.length!==5||![final,...entradas,...salidas].every(p=>p.length===2&&p.every(valido)))throw Error('Los movimientos de inscripción deben ser enteros no negativos.');
+ const suma=ps=>[0,1].map(i=>ps.reduce((n,p)=>n+p[i],0));
+ const e=suma(entradas), s=suma(salidas);
+ const esperado=final.map((n,i)=>n-e[i]+s[i]);
+ if(!esperado.every(valido))throw Error('La matrícula inicial deducida no es válida. Revisá las entradas, salidas y matrícula final.');
+ for(let i=0;i<2;i++)if(inicial[i]!==null&&(!valido(inicial[i])||inicial[i]!==esperado[i]))throw Error('La inscripción no coincide para '+(i===0?'varones':'mujeres')+': inicial + entradas − salidas debe ser igual a la matrícula final.');
+ if(![e,s,esperado,final,...entradas,...salidas].every(p=>p.every(valido)&&valido(p[0]+p[1])))throw Error('Las cantidades de inscripción son demasiado grandes.');
+ return {inicial:esperado, entradas,salidas,final};
+}
+</script>
+<script>
+'use strict';
+const form = document.getElementById('form'), error = document.getElementById('error'), results = document.getElementById('results'), rows = document.getElementById('rows');
+const ids = ['cdh','cem','ciem','cef','cief'];
+['ciem','cief'].forEach(id=>agregarComa(document.getElementById(id)));
+const labels = ['días hábiles','estudiantes masculinos','inasistencias masculinas','estudiantes femeninos','inasistencias femeninas'];
+const formato = new Intl.NumberFormat('es-AR',{maximumFractionDigits: 8});
+const dos = new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ins=document.getElementById('enrollment'), insFields=document.getElementById('enrollment-fields'), insOutput=document.getElementById('enrollment-output'), insRows=document.getElementById('enrollment-rows');
+const movimientos=['Otro G. (grado)','Otra S. (sección)','Otro T. (turno)','Otra Esc. (escuela)'];
+const insSpec=[['initial','(1) Inscriptos 1.er día'],['head','(2) Entradas posteriormente de:'],...movimientos.map((x,i)=>['e'+i,x]),['head','(3) Salidas en el mes a:'],...[...movimientos,'Otra salida / sin especificar'].map((x,i)=>['s'+i,x]),['final','(4) Quedan último día']];
+for(const [key,label] of insSpec){const tr=document.createElement('tr'),th=document.createElement('th');th.textContent=label;th.scope='row';tr.append(th);if(key==='head'){th.colSpan=4;tr.className='subhead';}else{for(let i=0;i<2;i++){const td=document.createElement('td');if(key==='final'){td.id='ins-final-'+i;td.textContent='—';}else{const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.inputMode='numeric';input.id='ins-'+key+'-'+i;input.setAttribute('aria-label',label+' — '+(i===0?'Varones':'Mujeres'));input.placeholder=key==='initial'?'Auto':'0';td.append(input);}tr.append(td);}const td=document.createElement('td');td.id='ins-total-'+key;td.textContent='—';tr.append(td);}insFields.append(tr);}
+function leerPar(key,empty){return [0,1].map(i=>{const f=document.getElementById('ins-'+key+'-'+i);return f.value===''&&!f.validity.badInput?empty:f.valueAsNumber;});}
+function actualizarIns(){for(const [key] of insSpec){if(key==='head')continue;let p;if(key==='final'){p=['cem','cef'].map(id=>document.getElementById(id).valueAsNumber);p.forEach((n,i)=>document.getElementById('ins-final-'+i).textContent=Number.isSafeInteger(n)&&n>=0?formato.format(n):'—');}else p=leerPar(key,key==='initial'?null:0);document.getElementById('ins-total-'+key).textContent=p.every(n=>Number.isSafeInteger(n)&&n>=0)?formato.format(p[0]+p[1]):'—';}}
+function mostrarIns(data){for(const [key,label] of insSpec){const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);if(key==='head'){tr.className='subhead';th.colSpan=4;}else{const p=key==='initial'?data.inicial:key==='final'?data.final:key[0]==='e'?data.entradas[+key.slice(1)]:data.salidas[+key.slice(1)];if(key==='final')tr.className='final';for(const n of [...p,p[0]+p[1]]){const td=document.createElement('td');td.textContent=formato.format(n);tr.append(td);}}insRows.append(tr);}insOutput.hidden=false;}
+function limpiarResultados(){results.hidden=true;rows.replaceChildren();insRows.replaceChildren();insOutput.hidden=true;error.textContent='';}
+form.addEventListener('input',actualizarIns);ins.addEventListener('toggle',()=>{actualizarIns();if(ins.open&&!results.hidden&&insOutput.hidden)limpiarResultados();});form.addEventListener('reset',()=>{ins.open=false;queueMicrotask(actualizarIns);});
+actualizarIns();
+form.addEventListener('input', limpiarResultados);
+form.addEventListener('reset', limpiarResultados);
+form.addEventListener('submit', event => {
+  event.preventDefault(); limpiarResultados();
+  try {
+    const values = ids.map((id,i) => { const field=document.getElementById(id); const n=i===2||i===4?leerDecimal(field.value):field.valueAsNumber; if (field.value.trim()==='' || !Number.isFinite(n)) {field.focus();throw new Error('Completá correctamente el campo de '+labels[i]+'.');} return n; });
+    const data = calcularAsistencia(...values);
+    const incluir=ins.open||insSpec.filter(([key])=>key!=='head'&&key!=='final').some(([key])=>[0,1].some(i=>document.getElementById('ins-'+key+'-'+i).value!==''));
+    const insData=incluir?calcularInscripcion([values[1],values[3]],leerPar('initial',null),movimientos.map((_,i)=>leerPar('e'+i,0)),Array.from({length:5},(_,i)=>leerPar('s'+i,0))):null;
+    const indicadores=[['Total Asistencia','presentes','porcentajeAsistencia'],['Total Inasistencia','faltas','porcentajeInasistencia'],['Asistencia Media','media',null]];
+    for(const [label,key,pct] of indicadores){const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const g of [data.masculinos,data.femeninos,data.total]){const td=document.createElement('td');td.textContent=formato.format(g[key]);tr.append(td);const pd=document.createElement('td');if(!pct){pd.className='na';pd.setAttribute('aria-label','No corresponde');}else pd.textContent=g[pct]===null?'—':dos.format(g[pct]);tr.append(pd);}rows.append(tr);}
+    if(insData)mostrarIns(insData);
+    actualizarIns();
+    results.hidden=false;document.getElementById('result-title').focus();
+  } catch(e){error.textContent=e.message;}
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script>
+<script id="photo-parser">
+'use strict';
+function extraerTotales(texto) {
+ const norm = texto.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const out = {};
+ const patrones = {
+ cdh:/^(?:(?:cantidad de|total de|total) )?dias habiles(?: del mes)?[\s.:=]*(\d+)\s*$/,
+ cem:/^(?:cantidad de )?(?:estudiantes |alumnos )?(?:masculinos|varones)\s*[:=]?\s*(\d+)\s*$/,
+ cef:/^(?:cantidad de )?(?:estudiantes |alumnas )?(?:femeninos|mujeres)\s*[:=]?\s*(\d+)\s*$/,
+ ciem:/^(?:cantidad de )?(?:inasistencias|faltas)(?: de)?(?: estudiantes| alumnos)? (?:masculinos|masculinas|varones)\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*$/,
+ cief:/^(?:cantidad de )?(?:inasistencias|faltas)(?: de)?(?: estudiantes| alumnas)? (?:femeninos|femeninas|mujeres)\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*$/
+ };
+ for (const [key,pat] of Object.entries(patrones)) {
+ const matches = norm.split(/\r?\n/).map(l=>l.trim().match(pat)).filter(Boolean).map(m=>Number(m[1].replace(',','.')));
+ if(matches.length===1 && Number.isSafeInteger(matches[0]*(key==='ciem'||key==='cief'?4:1))) out[key]=matches[0];
+ }
+ return out;
+}
+</script>
+<script>
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id), status=$('photo-status'), read=$('photo-read'), preview=$('photo-preview'), review=$('photo-review');
+ const pids=['cdh','cem','ciem','cef','cief'];
+ const names=['Días hábiles','Cantidad de varones','Inasistencias de varones','Cantidad de mujeres','Inasistencias de mujeres'];
+ let file=null, url=null, busy=false, engine=null;
+ pids.forEach((id,i)=>{const div=document.createElement('div'), label=document.createElement('label'), input=document.createElement('input');label.htmlFor='photo-'+id;label.textContent=names[i];input.id='photo-'+id;const decimal=i===2||i===4;input.type=decimal?'text':'number';input.inputMode=decimal?'decimal':'numeric';if(decimal){input.placeholder='Ej.: 23,5';input.autocomplete='off';}else{input.step='1';input.min=i===0?'1':'0';}div.append(label,input);$('photo-fields').append(div);if(decimal)agregarComa(input);});
+ function showFile(f){if(busy)return; if(url)URL.revokeObjectURL(url);url=null;file=null;preview.hidden=true;preview.removeAttribute('src');review.hidden=true; $('photo-text').value=''; pids.forEach(id=>$('photo-'+id).value='');status.textContent='';read.disabled=true;if(!f)return;if(!f.type.startsWith('image/')||f.size>20*1024*1024){status.textContent='Elegí una imagen válida de hasta 20 MB.';return;}file=f;url=URL.createObjectURL(f);preview.src=url;preview.hidden=false;read.disabled=false;}
+ for(const id of ['photo-file','photo-camera'])$(id).addEventListener('change',e=>{const f=e.target.files[0];if(f){$(id==='photo-file'?'photo-camera':'photo-file').value='';showFile(f);}});
+ $('photo-clear').addEventListener('click',()=>{if(busy)return;$('photo-file').value='';$('photo-camera').value='';showFile(null);});
+ function load(){if(window.Tesseract)return Promise.resolve(window.Tesseract);if(!engine)engine=new Promise((res,rej)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';script.onload=()=>window.Tesseract?res(window.Tesseract):rej(Error('Motor no disponible'));script.onerror=()=>rej(Error('No se pudo descargar el lector'));document.head.append(script);}).catch(e=>{engine=null;throw e;});return engine;}
+ read.addEventListener('click',async()=>{if(!file||busy)return;busy=true;read.disabled=true;review.hidden=true;['photo-file','photo-camera','photo-clear'].forEach(id=>$(id).disabled=true);status.textContent='Preparando el lector…';let worker;try{const T=await load();worker=await T.createWorker('spa',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Leyendo foto… '+Math.round(m.progress*100)+' %';}});const result=await worker.recognize(file);const txt=result.data.text||'';$('photo-text').value=txt;const data=extraerTotales(txt);pids.forEach(id=>$('photo-'+id).value=data[id]??'');review.hidden=false;status.textContent='Campos reconocidos: '+Object.keys(data).length+' de 5. Revisalos antes de calcular.';}catch(e){status.textContent='No se pudo leer la foto. Probá otra imagen o utilizá la calculadora manual.';}finally{if(worker)try{await worker.terminate();}catch{}busy=false;read.disabled=!file;['photo-file','photo-camera','photo-clear'].forEach(id=>$(id).disabled=false);}});
+ $('photo-apply').addEventListener('click',()=>{try{const values=pids.map((id,i)=>{const field=$('photo-'+id);const n=i===2||i===4?leerDecimal(field.value):field.valueAsNumber;if(!Number.isFinite(n)){field.focus();throw Error('Completá los cinco campos antes de confirmar.');}return n;});calcularAsistencia(...values);pids.forEach((id,i)=>$(id).value=values[i]);$('form').requestSubmit();$('photo-details').open=false;}catch(e){status.textContent=e.message;}});
+})();
+</script>
+</body></html>
